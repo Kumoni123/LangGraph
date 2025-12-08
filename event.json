@@ -1,5 +1,5 @@
 {
-    "s3_bucket": "belc-bigdata-models-dlk-qas",
-    "s3_prefix": "pcd_model/datatrain/fr/train/codpais=PA/aniocampana=202508/"
+    "s3_bucket": "tu_bucket",
+    "s3_prefix": "tu_prefix"
   }
   
