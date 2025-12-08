@@ -1,0 +1,35 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Lambda para ejecutar pipeline con dependencias externas
+
+Globals:
+  Function:
+    Timeout: 900
+    MemorySize: 1024
+    Runtime: python3.11
+    Architectures:
+      - x86_64
+
+Resources:
+
+  PipelineLambda:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: lambda_function.lambda_handler
+      CodeUri: .
+      Layers:
+       - !Ref DependenciesLayer
+      Events:
+        ApiTrigger:
+          Type: Api
+          Properties:
+            Path: /run
+            Method: post
+
+  DependenciesLayer:
+    Type: AWS::Serverless::LayerVersion
+    Properties:
+      LayerName: pipeline-dependencies
+      ContentUri: dependencies/
+      CompatibleRuntimes:
+        - python3.11
